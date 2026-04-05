@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PlayerConfig" format=3 uid="uid://ciq06bqawp7co"]
+
+[ext_resource type="Script" uid="uid://caw7ydgqeino3" path="res://scripts/player/player_config.gd" id="1_k3ac6"]
+
+[resource]
+script = ExtResource("1_k3ac6")
+max_hp = 120.0
+defense = 8
+attack_speed = 1.2
+evasion = 1.2
+metadata/_custom_type_script = "uid://caw7ydgqeino3"

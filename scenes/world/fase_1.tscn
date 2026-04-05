@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://bchqr1mtxbgbc"]
+
+[ext_resource type="PackedScene" uid="uid://cl5rtyy7t8y1j" path="res://scenes/player/player.tscn" id="1_6bvra"]
+[ext_resource type="Script" uid="uid://ddoq4jfv7yilk" path="res://scripts/enemy/enemy_spawner.gd" id="2_8naug"]
+[ext_resource type="PackedScene" uid="uid://bcqaejl51b853" path="res://scenes/enemies/slime_green.tscn" id="3_dwohh"]
+
+[node name="Fase1" type="Node2D" unique_id=24940183]
+
+[node name="Player" parent="." unique_id=806930356 instance=ExtResource("1_6bvra")]
+position = Vector2(207, 174)
+
+[node name="EnemySpawner" type="Node2D" parent="." unique_id=154347216]
+script = ExtResource("2_8naug")
+enemy_scene = ExtResource("3_dwohh")
+spawn_points = Array[NodePath]([NodePath("../Spawn/Marker2D"), NodePath("../Spawn/Marker2D4"), NodePath("../Spawn/Marker2D3"), NodePath("../Spawn/Marker2D2")])
+spawn_interval = 0.1
+max_enemies = 50
+metadata/_custom_type_script = "uid://ddoq4jfv7yilk"
+
+[node name="Spawn" type="Node" parent="." unique_id=1767247438]
+
+[node name="Marker2D" type="Marker2D" parent="Spawn" unique_id=1178999941]
+position = Vector2(10, 24)
+
+[node name="Marker2D4" type="Marker2D" parent="Spawn" unique_id=744272668]
+position = Vector2(12, 342)
+
+[node name="Marker2D3" type="Marker2D" parent="Spawn" unique_id=2125159465]
+position = Vector2(615, 345)
+
+[node name="Marker2D2" type="Marker2D" parent="Spawn" unique_id=1158764389]
+position = Vector2(609, 22)

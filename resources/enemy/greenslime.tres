@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="EnemyConfig" format=3 uid="uid://ddr6mh1a1dbew"]
+
+[ext_resource type="Script" uid="uid://dm88swvmrd4yu" path="res://scripts/enemy/enemy_config.gd" id="1_1sxve"]
+
+[resource]
+script = ExtResource("1_1sxve")
+damage = 50
+speed = 20
+metadata/_custom_type_script = "uid://dm88swvmrd4yu"

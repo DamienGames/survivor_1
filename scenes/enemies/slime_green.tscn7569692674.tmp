@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bcqaejl51b853"]
+
+[ext_resource type="Script" uid="uid://bo4sfkl2xv30j" path="res://slime_green.gd" id="1_iq1yx"]
+
+[node name="SlimeGreen" type="Node2D" unique_id=1230510055]
+script = ExtResource("1_iq1yx")

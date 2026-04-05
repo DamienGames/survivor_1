@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://bpju1wjrnt0gt"]
+
+[ext_resource type="Script" uid="uid://b83dqt75w12pm" path="res://scripts/enemy/enemy_base.gd" id="1_evjv1"]
+[ext_resource type="Script" uid="uid://chkrwwmavr1fh" path="res://scripts/component/health_component.gd" id="2_xdb20"]
+[ext_resource type="Script" uid="uid://cwr23lqihlnj8" path="res://scripts/component/hitbox_component.gd" id="3_evjv1"]
+[ext_resource type="Script" uid="uid://bf05mbe6jxi2x" path="res://scripts/component/hurtbox_component.gd" id="4_qkgnu"]
+[ext_resource type="Script" uid="uid://dty2k20fhpl8i" path="res://scripts/component/detection_componente.gd" id="5_xdb20"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_78o78"]
+radius = 12.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_oansv"]
+radius = 14.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_6flps"]
+radius = 65.0
+height = 130.0
+
+[node name="Enemy" type="Node2D" unique_id=1115098826]
+script = ExtResource("1_evjv1")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=1759558687]
+script = ExtResource("2_xdb20")
+metadata/_custom_type_script = "uid://chkrwwmavr1fh"
+
+[node name="DetectionComponent" type="Node" parent="." unique_id=996829335 node_paths=PackedStringArray("detection_area", "raycast")]
+script = ExtResource("5_xdb20")
+detection_area = NodePath("../DetectionArea2D")
+raycast = NodePath("../RayCast2D")
+metadata/_custom_type_script = "uid://dty2k20fhpl8i"
+
+[node name="HitboxComponent" type="Area2D" parent="." unique_id=420435208]
+script = ExtResource("3_evjv1")
+metadata/_custom_type_script = "uid://cwr23lqihlnj8"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxComponent" unique_id=758063815]
+position = Vector2(0, 19)
+shape = SubResource("CapsuleShape2D_78o78")
+debug_color = Color(0.9371884, 0.14408398, 0.5182391, 0.41960785)
+
+[node name="HurtboxComponent" type="Area2D" parent="." unique_id=1784643106]
+script = ExtResource("4_qkgnu")
+metadata/_custom_type_script = "uid://bf05mbe6jxi2x"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxComponent" unique_id=961613339]
+position = Vector2(0, 2)
+shape = SubResource("CapsuleShape2D_oansv")
+
+[node name="DetectionArea2D" type="Area2D" parent="." unique_id=254544350]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea2D" unique_id=1907288929]
+shape = SubResource("CapsuleShape2D_6flps")
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=1412057759]

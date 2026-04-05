@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://b787t5xpkw4vi"]
+
+[ext_resource type="Script" uid="uid://c22y7ni3tju8r" path="res://scripts/UI/game_over.gd" id="1_esdn3"]
+
+[node name="GameOver" type="Node2D" unique_id=1691272979]
+script = ExtResource("1_esdn3")
+
+[node name="Control" type="Control" parent="." unique_id=768397517]
+layout_mode = 3
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+grow_horizontal = 2
+
+[node name="Label" type="Label" parent="Control" unique_id=1869397758]
+layout_mode = 0
+offset_right = 92.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 120
+text = "GAME OVER"
+
+[node name="Button" type="Button" parent="." unique_id=717787570]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 337.0
+offset_top = 274.0
+offset_right = 412.0
+offset_bottom = 305.0
+grow_horizontal = 2
+text = "RESTART"
+
+[connection signal="restart" from="." to="." method="_on_restart"]
+[connection signal="button_up" from="Button" to="." method="_on_button_button_up"]

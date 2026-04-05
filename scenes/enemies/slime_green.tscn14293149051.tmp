@@ -1,0 +1,124 @@
+[gd_scene format=3 uid="uid://bcqaejl51b853"]
+
+[ext_resource type="Script" uid="uid://bo4sfkl2xv30j" path="res://scripts/enemy/slime_green.gd" id="1_iq1yx"]
+[ext_resource type="Resource" uid="uid://ddr6mh1a1dbew" path="res://resources/enemy/greenslime.tres" id="2_rbxej"]
+[ext_resource type="Texture2D" uid="uid://cer2fsd1n32h6" path="res://assets/sprite/slime-g.png" id="2_sarh6"]
+[ext_resource type="Script" uid="uid://chkrwwmavr1fh" path="res://scripts/component/health_component.gd" id="2_wmdco"]
+[ext_resource type="Script" uid="uid://dty2k20fhpl8i" path="res://scripts/component/detection_componente.gd" id="3_rbxej"]
+[ext_resource type="Script" uid="uid://bf05mbe6jxi2x" path="res://scripts/component/hurtbox_component.gd" id="6_excjk"]
+[ext_resource type="Script" uid="uid://cwr23lqihlnj8" path="res://scripts/component/hitbox_component.gd" id="7_4kiwh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sarh6"]
+atlas = ExtResource("2_sarh6")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0rhbn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sarh6")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0rhbn"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_sarh6"]
+radius = 65.0
+height = 130.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4kiwh"]
+radius = 15.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_excjk"]
+
+[node name="SlimeGreen" type="CharacterBody2D" unique_id=1916865083 groups=["hostile"]]
+collision_layer = 64
+collision_mask = 1090
+safe_margin = 10.802
+script = ExtResource("1_iq1yx")
+enemy_data = ExtResource("2_rbxej")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=788040373]
+sprite_frames = SubResource("SpriteFrames_0rhbn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=571686396]
+position = Vector2(0, 4)
+shape = SubResource("CircleShape2D_0rhbn")
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=2084602582]
+scale = Vector2(2.5187578, 2.3341846)
+collision_layer = 0
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=30260189]
+shape = SubResource("CapsuleShape2D_sarh6")
+debug_color = Color(0.121593036, 0.6382764, 0.3200347, 0.41960785)
+
+[node name="RayCast" type="RayCast2D" parent="DetectionArea" unique_id=1231960826]
+modulate = Color(0.5135473, 0.00019560337, 0.5161862, 1)
+collision_mask = 12
+collide_with_areas = true
+collide_with_bodies = false
+
+[node name="Components" type="Node2D" parent="." unique_id=180389140]
+
+[node name="HealthComponent" type="Node" parent="Components" unique_id=450406587]
+script = ExtResource("2_wmdco")
+metadata/_custom_type_script = "uid://chkrwwmavr1fh"
+
+[node name="DetectionComponent" type="Node" parent="Components" unique_id=2027031149 node_paths=PackedStringArray("detection_area", "raycast")]
+script = ExtResource("3_rbxej")
+detection_area = NodePath("../../DetectionArea")
+raycast = NodePath("../../DetectionArea/RayCast")
+metadata/_custom_type_script = "uid://dty2k20fhpl8i"
+
+[node name="HitboxComponent" type="Area2D" parent="Components" unique_id=1103967149]
+position = Vector2(0, -1)
+scale = Vector2(1.140891, 1.1203657)
+collision_layer = 128
+collision_mask = 1056
+script = ExtResource("7_4kiwh")
+metadata/_custom_type_script = "uid://cwr23lqihlnj8"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Components/HitboxComponent" unique_id=1978349074]
+position = Vector2(0, 4)
+shape = SubResource("CircleShape2D_4kiwh")
+disabled = true
+debug_color = Color(0.6497655, 0.5183738, 0.12206624, 0.41960785)
+
+[node name="HurtboxComponent" type="Area2D" parent="Components" unique_id=364521271]
+position = Vector2(-1.9999999, -17)
+scale = Vector2(2.191409, 1.4628699)
+collision_layer = 256
+collision_mask = 1040
+script = ExtResource("6_excjk")
+health_component = NodePath("../HealthComponent")
+metadata/_custom_type_script = "uid://bf05mbe6jxi2x"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Components/HurtboxComponent" unique_id=1359281729]
+position = Vector2(1, 20)
+shape = SubResource("RectangleShape2D_excjk")
+debug_color = Color(0.9301321, 0.14885303, 0.5479056, 0.41960785)
+
+[node name="UI" type="Control" parent="." unique_id=727663371]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="ProgressBar" type="ProgressBar" parent="UI" unique_id=923535524]
+custom_minimum_size = Vector2(100, 10)
+layout_mode = 0
+offset_left = 21.0
+offset_top = -11.0
+offset_right = 121.0
+offset_bottom = 16.0
+max_value = 50.0
+value = 50.0
+rounded = true
+
+[connection signal="area_entered" from="DetectionArea" to="Components/DetectionComponent" method="_on_detection_area_area_entered"]
+[connection signal="area_exited" from="DetectionArea" to="Components/DetectionComponent" method="_on_detection_area_area_exited"]
+[connection signal="died" from="Components/HealthComponent" to="." method="_on_health_component_died"]
+[connection signal="hurt" from="Components/HurtboxComponent" to="." method="_on_hurtbox_component_hurt"]

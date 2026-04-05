@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://btm5tfbfyuftt"]
+
+[ext_resource type="Script" uid="uid://dy1216nnxxief" path="res://scripts/UI/damage_number.gd" id="1_ul084"]
+
+[node name="DamageNumber" type="Label" unique_id=1200948398]
+theme_override_font_sizes/font_size = 10
+text = "123"
+script = ExtResource("1_ul084")

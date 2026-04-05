@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://cl5rtyy7t8y1j"]
+
+[ext_resource type="Script" uid="uid://c1sb0dpgh2iup" path="res://scripts/player/player.gd" id="1_p47bc"]
+[ext_resource type="Texture2D" uid="uid://bualowwxoqr6r" path="res://assets/sprite/free_character_0.png" id="2_75vfm"]
+[ext_resource type="Script" uid="uid://chkrwwmavr1fh" path="res://scripts/component/health_component.gd" id="3_0owmy"]
+[ext_resource type="Script" uid="uid://cwr23lqihlnj8" path="res://scripts/component/hitbox_component.gd" id="4_qek5x"]
+[ext_resource type="Script" uid="uid://bf05mbe6jxi2x" path="res://scripts/component/hurtbox_component.gd" id="5_5gtgg"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ivps1"]
+radius = 6.0
+height = 18.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_urp6f"]
+size = Vector2(20, 5)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bwjto"]
+radius = 5.0
+height = 14.0
+
+[node name="Player" type="CharacterBody2D" unique_id=806930356]
+script = ExtResource("1_p47bc")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1042983793]
+texture = ExtResource("2_75vfm")
+region_enabled = true
+region_rect = Rect2(32, 0.01240778, 32, 23.987593)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=515581963]
+shape = SubResource("CapsuleShape2D_ivps1")
+
+[node name="StateMachine" type="Node" parent="." unique_id=1240628206]
+
+[node name="Idle" type="Node" parent="StateMachine" unique_id=678823296]
+
+[node name="Components" type="Node" parent="." unique_id=903676277]
+
+[node name="HealthComponent" type="Node" parent="Components" unique_id=541167744]
+script = ExtResource("3_0owmy")
+metadata/_custom_type_script = "uid://chkrwwmavr1fh"
+
+[node name="HitboxComponent" type="Area2D" parent="Components" unique_id=1376560601]
+script = ExtResource("4_qek5x")
+metadata/_custom_type_script = "uid://cwr23lqihlnj8"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Components/HitboxComponent" unique_id=1972705002]
+position = Vector2(0, 7.5)
+shape = SubResource("RectangleShape2D_urp6f")
+debug_color = Color(0.9297186, 0.16229436, 0.5284617, 0.41960785)
+
+[node name="HurtboxComponent" type="Area2D" parent="Components" unique_id=854274394]
+script = ExtResource("5_5gtgg")
+metadata/_custom_type_script = "uid://bf05mbe6jxi2x"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Components/HurtboxComponent" unique_id=139122710]
+position = Vector2(0, 1)
+shape = SubResource("CapsuleShape2D_bwjto")
+debug_color = Color(0.7607843, 0.4509804, 0.09411765, 0.62352943)
+
+[node name="Health" type="Node" parent="Components/HurtboxComponent/CollisionShape2D" unique_id=270998014]
+script = ExtResource("3_0owmy")

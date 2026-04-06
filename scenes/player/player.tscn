@@ -991,7 +991,7 @@ nodes/WalkStateMachine/node = SubResource("AnimationNodeStateMachine_h17s1")
 nodes/WalkStateMachine/position = Vector2(80, 0)
 node_connections = [&"output", 0, &"WalkStateMachine"]
 
-[node name="Player" type="CharacterBody2D" unique_id=806930356 groups=["player"]]
+[node name="PlayerController" type="CharacterBody2D" unique_id=806930356 groups=["player"]]
 collision_layer = 4
 collision_mask = 1090
 script = ExtResource("1_p47bc")
@@ -1039,12 +1039,13 @@ shape = SubResource("RectangleShape2D_urp6f")
 disabled = true
 debug_color = Color(0.9297186, 0.16229436, 0.5284617, 0.41960785)
 
-[node name="HurtboxComponent" type="Area2D" parent="Components" unique_id=854274394]
+[node name="HurtboxComponent" type="Area2D" parent="Components" unique_id=854274394 node_paths=PackedStringArray("parent")]
 position = Vector2(0, -1)
 scale = Vector2(0.96715975, 1)
 collision_layer = 32
 collision_mask = 1152
 script = ExtResource("5_5gtgg")
+parent = NodePath("../..")
 health_component = NodePath("../HealthComponent")
 metadata/_custom_type_script = "uid://bf05mbe6jxi2x"
 

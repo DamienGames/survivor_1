@@ -4,6 +4,6 @@
 
 [resource]
 script = ExtResource("1_1sxve")
-damage = 50
+damage = 2
 speed = 20
 metadata/_custom_type_script = "uid://dm88swvmrd4yu"

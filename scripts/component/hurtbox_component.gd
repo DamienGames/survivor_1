@@ -6,6 +6,7 @@ signal blocked(from: Node)            # se bloquear/parar o ataque
 signal invincible_started
 signal invincible_ended
 
+@export var parent: Node
 @export var health_component: NodePath
 @export var is_invincible: bool = false
 
@@ -20,9 +21,12 @@ func _ready():
 # Receber dano
 func take_hit(damage: int, from: Node) -> void:
 	if _health and not is_invincible:
-		_health.take_damage(damage)
-		show_damage_number(damage)
-		emit_signal("hurt", damage, from)
+		var final_damage
+		damage -= randi_range(0, parent.config.defense)		
+		final_damage = clamp(damage, 0, 9999)
+		_health.take_damage(final_damage)
+		show_damage_number(final_damage)
+		emit_signal("hurt", final_damage, from)
 		
 func show_damage_number(damage: int):
 	var dmg = damage_number_scene.instantiate()

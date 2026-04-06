@@ -13,20 +13,21 @@ func _ready() -> void:
 	progress_bar.value = config.max_health
 	
 func _physics_process(delta: float) -> void:	
-	var player = get_tree().root.get_node_or_null("Main/Player")
+	var player = get_tree().get_first_node_in_group("player")
 	if(player):
 		var distance = global_position.distance_to(player.global_position)
-		var direction = (player.global_position - global_position).normalized()    
-		var separation_force := Vector2.ZERO
-		for other in get_tree().get_nodes_in_group("enemies"):
-			if other == self:
-				continue			
-			var dist = global_position.distance_to(other.global_position)
-			if dist < 10:
-				separation_force += (global_position - other.global_position).normalized()
-				
-		velocity = (direction + separation_force * 2).normalized() * config.speed 
-		move_and_slide()
+
+		if distance >= 20:
+			var direction = (player.global_position - global_position).normalized()    
+			var separation_force := Vector2.ZERO
+			for other in get_tree().get_nodes_in_group("enemies"):
+				if other == self:
+					continue			
+				var dist = global_position.distance_to(other.global_position)
+				if dist < 20:
+					separation_force += (global_position - other.global_position).normalized()
+			velocity = (direction + separation_force * 2).normalized() * config.speed 
+			move_and_slide()
 		
 func _on_hurtbox_component_hurt(damage: int, from: Node) -> void:
 	progress_bar.value -= damage

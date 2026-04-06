@@ -48,7 +48,6 @@ position = Vector2(0, 4)
 shape = SubResource("CircleShape2D_0rhbn")
 
 [node name="DetectionArea" type="Area2D" parent="." unique_id=2084602582]
-visible = false
 scale = Vector2(2.5187578, 2.3341846)
 collision_layer = 0
 collision_mask = 8
@@ -88,12 +87,13 @@ position = Vector2(0, 4)
 shape = SubResource("CircleShape2D_4kiwh")
 debug_color = Color(0.6497655, 0.5183738, 0.12206624, 0.41960785)
 
-[node name="HurtboxComponent" type="Area2D" parent="Components" unique_id=364521271]
+[node name="HurtboxComponent" type="Area2D" parent="Components" unique_id=364521271 node_paths=PackedStringArray("parent")]
 position = Vector2(-1.9999999, -17)
 scale = Vector2(2.191409, 1.4628699)
 collision_layer = 256
 collision_mask = 1040
 script = ExtResource("6_excjk")
+parent = NodePath("../..")
 health_component = NodePath("../HealthComponent")
 metadata/_custom_type_script = "uid://bf05mbe6jxi2x"
 

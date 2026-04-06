@@ -10,7 +10,7 @@ const GAME_OVER = preload("res://scenes/world/game_over.tscn")
 func _ready() -> void:
 	change_scene(initial_scene_path)
 	var player = current_scene.find_child("Player")
-	player.died.connect(_on_player_died)
+	player.connect("died", Callable(self, "_on_player_died"))
 	
 func change_scene(path: String) -> void:
 	if current_scene:
@@ -22,9 +22,9 @@ func change_scene(path: String) -> void:
 
 func _on_player_died() -> void:
 	change_scene("res://scenes/world/game_over.tscn")
-	current_scene.restart.connect(_on_restart_pressed)
+	current_scene.restart.connect(Callable(self, "_on_restart_pressed"))
 
-func _on_restart_pressed() -> void:	
+func _on_restart_pressed() -> void:
 	change_scene(initial_scene_path)
 	var player = current_scene.find_child("Player")
-	player.died.connect(_on_player_died)
+	player.connect("died", Callable(self, "_on_player_died"))

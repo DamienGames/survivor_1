@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ProjectileConfig" format=3 uid="uid://cg5qxogdv8n4w"]
+
+[ext_resource type="PackedScene" uid="uid://83b0pjlf61sl" path="res://scenes/weapons/laser.tscn" id="1_toofo"]
+[ext_resource type="Script" uid="uid://cmpm20o1lax78" path="res://scripts/weapons/projectile_config.gd" id="2_aupr2"]
+
+[resource]
+script = ExtResource("2_aupr2")
+scene = ExtResource("1_toofo")
+metadata/_custom_type_script = "uid://cmpm20o1lax78"

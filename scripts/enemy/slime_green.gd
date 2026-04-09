@@ -10,7 +10,7 @@ var stop_distance = 15.0
 var slow_distance = 30.0
 
 func _ready() -> void:
-	progress_bar.value = config.max_health
+	progress_bar.value = config.max_hp
 	
 func _physics_process(delta: float) -> void:	
 	var player = get_tree().get_first_node_in_group("player")

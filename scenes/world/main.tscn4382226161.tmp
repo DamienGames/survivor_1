@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://c0x4wci4fh8eh"]
+
+[ext_resource type="Script" uid="uid://cmhjw6eyomsji" path="res://scripts/main.gd" id="1_wbupf"]
+[ext_resource type="Script" uid="uid://b40s3axtya1qj" path="res://scripts/component/scene_component.gd" id="4_wbupf"]
+
+[node name="Main" type="Node2D" unique_id=1363656776]
+script = ExtResource("1_wbupf")
+initial_scene_path = "uid://bchqr1mtxbgbc"
+
+[node name="SceneContainer" type="Control" parent="." unique_id=1986741612]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="SceneComponent" type="Node2D" parent="." unique_id=744000651]
+script = ExtResource("4_wbupf")
+scene_container = NodePath("../SceneContainer")
+metadata/_custom_type_script = "uid://b40s3axtya1qj"

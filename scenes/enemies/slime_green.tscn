@@ -47,7 +47,7 @@ visible = false
 position = Vector2(0, 4)
 shape = SubResource("CircleShape2D_0rhbn")
 
-[node name="DetectionArea" type="Area2D" parent="." unique_id=2084602582]
+[node name="DetectionArea" type="Area2D" parent="." unique_id=2084602582 groups=["enemies", "hostile"]]
 scale = Vector2(2.5187578, 2.3341846)
 collision_layer = 0
 collision_mask = 8

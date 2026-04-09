@@ -1,13 +1,12 @@
-extends  Node
-class_name ProgressionComponent
+class_name ProgressionComponent extends  Node
 
 signal xp_changed(current_xp: int, required_xp: int)
 signal level_up(new_level: int)
 
 @export var starting_level: int = 1
 @export var starting_xp: int = 0
-@export var base_required_xp: int = 100   # XP necessária para o lvl 1 -> 2
-@export var growth_factor: float = 1.5    # multiplicador de xp necessária por nível
+@export var base_required_xp: int = 100
+@export var growth_factor: float = 1.5
 
 var level: int
 var current_xp: int
@@ -19,7 +18,6 @@ func _ready() -> void:
 	required_xp = _calculate_required_xp(level)
 	emit_signal("xp_changed", current_xp, required_xp)
 
-
 # Adiciona XP (chame isso ao matar inimigo, completar quest, etc.)
 func add_xp(amount: int) -> void:
 	current_xp += amount
@@ -27,7 +25,6 @@ func add_xp(amount: int) -> void:
 		current_xp -= required_xp
 		_level_up()
 	emit_signal("xp_changed", current_xp, required_xp)
-
 
 # Função interna de subir de nível
 func _level_up() -> void:

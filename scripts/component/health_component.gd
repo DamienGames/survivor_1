@@ -1,71 +1,70 @@
-class_name HealthComponent extends Node
+class_name HealthComponent
+extends Node
 
-#SIGNALS DE MUDANCA DO HP
 signal health_changed(current: int, max: int)
 signal died
 signal damaged(amount: int)
 signal healed(amount: int)
 
-#EXPORT VARS
-#LIMITE MAXIMO DE HP
-@export var max_health: int = 100:
-	set(value):
-		max_health = max(value, 1)
-		current_health = clamp(current_health, 0, max_health)
-		emit_signal("health_changed", current_health, max_health)
+@export var max_health: int = 100
 
-#VALOR ATUAL DO HP
-@export var current_health: int = 100:
-	set(value):
-		current_health = clamp(value, 0, max_health)
-		emit_signal("health_changed", current_health, max_health)
-		if current_health == 0:
-			emit_signal("died")
+var current_health: int = 100
+var _is_dead := false
 
-#INICIO DA CLASSE COM VALORES BASE
 func _ready() -> void:
+	max_health = max(max_health, 1)
 	current_health = clamp(current_health, 0, max_health)
-	emit_signal("health_changed", current_health, max_health)
+	_emit_health_changed()
 
-#APLICA DANO AO HP ATUAL
 func take_damage(amount: int) -> void:
-	amount = max(amount, 0)
-	if amount <= 0 or current_health <= 0:
+	if amount <= 0 or _is_dead:
 		return
-	current_health -= amount
-	emit_signal("damaged", amount)
-	emit_signal("health_changed", current_health, max_health)
-	if current_health <= 0:
-		emit_signal("died")
-
-#ADICIONA VIDA AO HP ATUAL
-func heal(amount: int) -> void:
 	amount = max(amount, 0)
-	if amount <= 0 or current_health <= 0:
+	current_health = clamp(current_health - amount, 0, max_health)
+	damaged.emit(amount)
+	_emit_health_changed()
+	if current_health == 0:
+		_die()
+
+func heal(amount: int) -> void:
+	if amount <= 0 or _is_dead:
 		return
 	var before := current_health
-	current_health = min(current_health + amount, max_health)
+	current_health = clamp(current_health + amount, 0, max_health)
 	var real_heal := current_health - before
 	if real_heal > 0:
-		emit_signal("healed", real_heal)
-		emit_signal("health_changed", current_health, max_health)
+		healed.emit(real_heal)
+		_emit_health_changed()
 
-#AUMENTA O LIMITE MÁXIMO DE VIDA
-func inrease_max(amount: int, restore: bool):
-	max_health += max(amount, 0)
+func increase_max(amount: int, restore: bool = false):
+	if amount <= 0:
+		return
+	max_health += amount
 	if restore:
-		restore_full()
-		emit_signal("healed", current_health)
-	emit_signal("health_changed", current_health, max_health)
+		current_health = max_health
+		healed.emit(max_health)
+	_emit_health_changed()
 
-#VALIDA SE AINDA ESTA VIVO COM O MENOS 1 HP
+func restore_full():
+	if _is_dead:
+		return
+	var heal_amount = max_health - current_health
+	current_health = max_health
+	if heal_amount > 0:
+		healed.emit(heal_amount)
+	_emit_health_changed()
+
 func is_alive() -> bool:
-	return current_health > 0
+	return not _is_dead
 
-#VALIDA SE O HP ESTA CHEIO
 func is_full() -> bool:
 	return current_health == max_health
-	
-#RESTAURA O HP AO MÁXIMO
-func restore_full() -> void:
-	heal(max_health)
+
+func _die():
+	if _is_dead:
+		return
+	_is_dead = true
+	died.emit()
+
+func _emit_health_changed():
+	health_changed.emit(current_health, max_health)

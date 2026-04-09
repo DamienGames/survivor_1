@@ -1,0 +1,124 @@
+[gd_scene format=3 uid="uid://83b0pjlf61sl"]
+
+[ext_resource type="Script" uid="uid://dj3flt3fkm04e" path="res://scripts/weapons/laser.gd" id="1_lbkb3"]
+[ext_resource type="Texture2D" uid="uid://c4jabq7tkdq6w" path="res://scenes/weapons/glowing_circle.png" id="2_lbkb3"]
+
+[sub_resource type="Gradient" id="Gradient_lbkb3"]
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_yb4xb"]
+gradient = SubResource("Gradient_lbkb3")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_lbkb3"]
+particle_flag_disable_z = true
+initial_velocity_min = 100.0
+initial_velocity_max = 100.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.5
+scale_max = 0.5
+color_ramp = SubResource("GradientTexture1D_yb4xb")
+
+[sub_resource type="Gradient" id="Gradient_3f48o"]
+offsets = PackedFloat32Array(0, 0.719557, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_4t126"]
+gradient = SubResource("Gradient_3f48o")
+
+[sub_resource type="Curve" id="6"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.503614, 0.957505), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="7"]
+curve = SubResource("6")
+
+[sub_resource type="ParticleProcessMaterial" id="8"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(680, 20, 1)
+direction = Vector3(-1, 0, 0)
+spread = 0.0
+gravity = Vector3(0, 0, 0)
+tangential_accel_min = 100.0
+tangential_accel_max = 100.0
+scale_min = 0.3
+scale_max = 0.3
+scale_curve = SubResource("7")
+color_ramp = SubResource("GradientTexture1D_4t126")
+
+[sub_resource type="Gradient" id="1"]
+offsets = PackedFloat32Array(0.582915, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="2"]
+gradient = SubResource("1")
+
+[sub_resource type="Curve" id="3"]
+_data = [Vector2(0.518072, 1), 0.0, -3.53434, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="4"]
+width = 2048
+curve = SubResource("3")
+
+[sub_resource type="ParticleProcessMaterial" id="9"]
+particle_flag_disable_z = true
+spread = 50.0
+initial_velocity_min = 300.0
+initial_velocity_max = 300.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.5
+scale_max = 0.5
+scale_curve = SubResource("4")
+color_ramp = SubResource("2")
+
+[node name="LaserBeam2D" type="RayCast2D" unique_id=509094769]
+target_position = Vector2(1400, 0)
+collision_mask = 256
+collide_with_areas = true
+script = ExtResource("1_lbkb3")
+
+[node name="Line2D" type="Line2D" parent="." unique_id=2135679102]
+unique_name_in_owner = true
+visible = false
+self_modulate = Color(1, 0.30588236, 1, 1)
+points = PackedVector2Array(40, 0, 1400, 0)
+width = 4.0
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+sharp_limit = 8.0
+antialiased = true
+
+[node name="CastingParticles2D" type="GPUParticles2D" parent="." unique_id=1184887799]
+unique_name_in_owner = true
+modulate = Color(1, 0.1764706, 1, 1)
+self_modulate = Color(1, 0.1254902, 1, 1)
+show_behind_parent = true
+position = Vector2(40, 0)
+emitting = false
+texture = ExtResource("2_lbkb3")
+lifetime = 0.3
+visibility_rect = Rect2(-100, -18.722, 29.676, 38.484)
+process_material = SubResource("ParticleProcessMaterial_lbkb3")
+
+[node name="BeamParticles2D" type="GPUParticles2D" parent="." unique_id=1719623193]
+unique_name_in_owner = true
+position = Vector2(720, 0)
+amount = 50
+texture = ExtResource("2_lbkb3")
+preprocess = 1.0
+randomness = 1.0
+visibility_rect = Rect2(-2500, -2500, 5000, 5000)
+process_material = SubResource("8")
+
+[node name="CollisionParticles2D" type="GPUParticles2D" parent="." unique_id=283196678 groups=["player"]]
+unique_name_in_owner = true
+modulate = Color(1, 0.34901962, 1, 1)
+self_modulate = Color(0.20392157, 1, 1, 1)
+show_behind_parent = true
+emitting = false
+amount = 16
+texture = ExtResource("2_lbkb3")
+lifetime = 0.3
+visibility_rect = Rect2(-2500, -2500, 5000, 5000)
+process_material = SubResource("9")

@@ -91,7 +91,6 @@ antialiased = true
 
 [node name="CastingParticles2D" type="GPUParticles2D" parent="." unique_id=1184887799]
 unique_name_in_owner = true
-modulate = Color(1, 0.1764706, 1, 1)
 self_modulate = Color(1, 0.1254902, 1, 1)
 show_behind_parent = true
 position = Vector2(40, 0)
@@ -104,6 +103,7 @@ process_material = SubResource("ParticleProcessMaterial_lbkb3")
 [node name="BeamParticles2D" type="GPUParticles2D" parent="." unique_id=1719623193]
 unique_name_in_owner = true
 position = Vector2(720, 0)
+emitting = false
 amount = 50
 texture = ExtResource("2_lbkb3")
 preprocess = 1.0
@@ -113,8 +113,7 @@ process_material = SubResource("8")
 
 [node name="CollisionParticles2D" type="GPUParticles2D" parent="." unique_id=283196678 groups=["player"]]
 unique_name_in_owner = true
-modulate = Color(1, 0.34901962, 1, 1)
-self_modulate = Color(0.20392157, 1, 1, 1)
+self_modulate = Color(0.9647059, 0.12156863, 0.9490196, 1)
 show_behind_parent = true
 emitting = false
 amount = 16
